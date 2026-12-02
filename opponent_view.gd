@@ -3,6 +3,7 @@ extends Node3D
 const Prop = preload("res://prop_mesh.gd")
 
 var legs: Array[Node3D] = []
+var hit_recoil := 0.0
 var stride := 0.0
 var cloth := Prop.material(Color("#676955"))
 var armor := Prop.material(Color("#74715d"))
@@ -11,10 +12,9 @@ var accent := Prop.material(Color("#a64d3f"))
 var skin := Prop.material(Color("#a97c62"))
 
 func _ready() -> void:
-	limb(self, Vector3(0, 0.12, 0), Vector3(0.41, 0.55, 0.27), cloth)
-	limb(self, Vector3(0, -0.15, 0), Vector3(0.35, 0.27, 0.24), cloth)
+	Prop.place(self, Vector3.ZERO, preload("res://art/models/field_jacket.obj"), cloth)
 	limb(self, Vector3(0, 0.49, 0.015), Vector3(0.19, 0.25, 0.19), skin)
-	limb(self, Vector3(0, 0.59, -0.012), Vector3(0.265, 0.21, 0.27), armor)
+	Prop.place(self, Vector3.ZERO, preload("res://art/models/helmet_shell.obj"), armor)
 	limb(self, Vector3(0, 0.50, 0.098), Vector3(0.184, 0.065, 0.05), dark)
 	limb(self, Vector3(0, 0.435, 0.086), Vector3(0.17, 0.095, 0.071), cloth)
 	Prop.block(self, Vector3(0, 0.13, 0.12), Vector3(0.34, 0.35, 0.13), armor)
@@ -32,8 +32,7 @@ func _ready() -> void:
 		leg.position = Vector3(side * 0.11, -0.2, 0)
 		add_child(leg)
 		legs.append(leg)
-		limb(leg, Vector3(0, -0.14, 0), Vector3(0.18, 0.34, 0.195), cloth)
-		limb(leg, Vector3(0, -0.43, 0), Vector3(0.145, 0.31, 0.155), cloth)
+		Prop.place(leg, Vector3.ZERO, preload("res://art/models/trouser_leg.obj"), cloth)
 		limb(leg, Vector3(0, -0.29, 0.069), Vector3(0.145, 0.145, 0.079), armor)
 		limb(leg, Vector3(0, -0.63, 0.043), Vector3(0.15, 0.137, 0.25), dark)
 	Prop.block(self, Vector3(0, 0.18, 0.34), Vector3(0.075, 0.075, 0.22), dark)
@@ -46,9 +45,16 @@ func limb(parent: Node3D, center: Vector3, size: Vector3, surface: Material) -> 
 	instance.scale = size
 	return instance
 
+func react_to_hit() -> void:
+	hit_recoil = 0.12
+
 func face_and_stride(target: Vector3, delta: float, speed: float) -> void:
+	hit_recoil = move_toward(hit_recoil, 0.0, delta * 0.9)
+	rotation.x = -hit_recoil
 	var offset := target - global_position
 	rotation.y = lerp_angle(rotation.y, atan2(offset.x, offset.z), minf(delta * 13.0, 1.0))
 	stride += delta * (2.0 + speed * 8.0)
+	position.y = -0.009 + absf(cos(stride)) * 0.019 * speed
+	rotation.z = lerpf(rotation.z, sin(stride) * speed * 0.022, minf(delta * 12.0, 1.0))
 	legs[0].rotation.z = sin(stride) * speed * 0.18
 	legs[1].rotation.z = -legs[0].rotation.z

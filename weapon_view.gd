@@ -30,16 +30,14 @@ func _ready() -> void:
 	Prop.finish(polymer, preload("res://art/rubber.jpg"), 20.0)
 	add_child(model)
 	model.add_child(slide)
-	Prop.contoured(slide, Vector3(0, 0.008, -0.009), Vector3(0.038, 0.030, 0.115), finish)
+	Prop.place(slide, Vector3.ZERO, preload("res://art/models/upper.obj"), finish)
 	Prop.block(slide, Vector3(0.019, 0.01, -0.007), Vector3(0.003, 0.01, 0.025), steel)
 	for index in range(6):
 		for side in [-1, 1]:
 			var groove := Prop.block(slide, Vector3(side * 0.0185, 0.007, 0.019 + index * 0.0044), Vector3(0.002, 0.019, 0.002), black)
 			groove.rotation_degrees.x = -17
 
-	Prop.block(model, Vector3(0, -0.012, 0.006), Vector3(0.034, 0.013, 0.097), polymer)
-	var grip := Prop.contoured(model, Vector3(0, -0.039, 0.034), Vector3(0.027, 0.049, 0.034), polymer)
-	grip.rotation_degrees.x = -16
+	Prop.place(model, Vector3.ZERO, preload("res://art/models/frame.obj"), polymer)
 	magazine = Prop.block(model, MAG_SEATED, Vector3(0.025, 0.032, 0.030), black)
 	for index in range(5):
 		Prop.block(model, Vector3(0, -0.026 - index * 0.006, 0.052 + index * 0.0015), Vector3(0.021, 0.002, 0.003), black)
@@ -66,9 +64,9 @@ func _ready() -> void:
 	palm.rotation_degrees.x = -18
 	for finger in range(3):
 		rounded_part(Vector3(-0.012, -0.041 - finger * 0.009, 0.02), Vector3(0.027, 0.009, 0.019), glove)
-	var forearm := rounded_part(Vector3(0.02, -0.074, 0.072), Vector3(0.041, 0.041, 0.1), sleeve)
+	var forearm := Prop.place(model, Vector3(0.02, -0.074, 0.072), preload("res://art/models/sleeve_cuff.obj"), sleeve)
 	forearm.rotation_degrees.x = -32
-	reload_hand = Prop.block(model, MAG_SEATED, Vector3(0.044, 0.024, 0.043), Prop.material(Color("#3e4654")))
+	reload_hand = rounded_part(MAG_SEATED, Vector3(0.045, 0.034, 0.05), glove)
 	reload_hand.hide()
 	for instance in find_children("*", "MeshInstance3D", true, false):
 		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

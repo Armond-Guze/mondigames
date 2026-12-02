@@ -110,8 +110,17 @@ func build_hud() -> void:
 	crosshair.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(crosshair)
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color("#192321df")
+	plate.border_color = Color("#d9a04e")
+	plate.border_width_left = 3
+	plate.content_margin_left = 14
+	plate.content_margin_right = 14
+	plate.content_margin_top = 7
+	plate.content_margin_bottom = 8
+	hud.add_theme_stylebox_override("normal", plate)
 	hud.position = Vector2(24, 18)
-	hud.add_theme_font_size_override("font_size", 22)
+	hud.add_theme_font_size_override("font_size", 18)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(hud)
 	overlay.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

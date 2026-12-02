@@ -2,7 +2,7 @@ extends Control
 
 const Profile = preload("res://profile.gd")
 const Duel = preload("res://duel.gd")
-const ACCENT := Color("#6fe0d2")
+const ACCENT := Color("#f0bb72")
 const MUTED := Color("#a3b7c6")
 
 var swatch := ColorRect.new()
@@ -12,7 +12,7 @@ var status: Label
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var backdrop := ColorRect.new()
-	backdrop.color = Color("#101a23")
+	backdrop.color = Color("#101a19")
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(backdrop)
 	var center := CenterContainer.new()
@@ -59,10 +59,11 @@ func _ready() -> void:
 
 func panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#1a2a36")
-	style.border_color = Color("#345061")
+	style.bg_color = Color("#22302d")
+	style.border_color = Color("#51625a")
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(10)
+	style.border_width_top = 3
+	style.set_corner_radius_all(3)
 	style.content_margin_left = 32
 	style.content_margin_right = 32
 	style.content_margin_top = 24

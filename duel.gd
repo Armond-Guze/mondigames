@@ -46,9 +46,11 @@ func build_map() -> void:
 	var floor_body := box(self, Vector3(0, -0.25, 0), Vector3(22, 0.5, 26), floor_color)
 	if is_outdoors():
 		OutdoorYard.dress(self, floor_body)
+		preload("res://freight_depot.gd").build(self)
 	for z in [-13, 13]:
 		wall(self, Vector3(0, 2.6, z), Vector3(22, 5.2, 0.5), walls)
-		box(self, Vector3(0, 3.4, z * 0.975), Vector3(21.4, 0.11, 0.08), trim)
+		if foundry or z > 0:
+			box(self, Vector3(0, 3.4, z * 0.975), Vector3(21.4, 0.11, 0.08), trim)
 	for x in [-11, 11]:
 		wall(self, Vector3(x, 2.6, 0), Vector3(0.5, 5.2, 26), walls)
 		box(self, Vector3(x * 0.975, 3.4, 0), Vector3(0.08, 0.11, 25), trim)
@@ -88,6 +90,7 @@ func advance_round() -> void:
 
 func handle_hit(_target: Node3D) -> void:
 	bot_health = maxi(0, bot_health - 34)
+	opponent_view.react_to_hit()
 	if bot_health == 0:
 		bot.hide()
 		finish_round()
